@@ -1,14 +1,14 @@
 Good design is:
-**1. Innovative**
-**2. Makes a product useful**
-3. Aesthetic
-**4. Understandable**
-5. Unobtrusive
-**6. Honest**
-7. Long-lasting
-8. Thorough down to the last detail
-9. Environmentally friendly
-10. As little design as possible
+-**1. Innovative**
+-**2. Makes a product useful**
+-3. Aesthetic
+-**4. Understandable**
+-5. Unobtrusive
+-**6. Honest**
+-7. Long-lasting
+-8. Thorough down to the last detail
+-9. Environmentally friendly
+-10. As little design as possible
 
 Practice Questions
 1. How do you like LinkedIn’s endorse feature?
