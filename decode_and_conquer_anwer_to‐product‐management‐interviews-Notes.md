@@ -48,3 +48,10 @@ categories:
 
 **Integration ideas**. For instance, “As the Google product manager, I would integrate YouTube with Android.” 
 
+Summarize with this three-step approach:
+1. Tell the interviewer which product or feature you’d recommend.
+2. Recap on what it is and why it’s beneficial to the user and/or company.
+3. Explain why you preferred this solution vs. others.
+
+
+
