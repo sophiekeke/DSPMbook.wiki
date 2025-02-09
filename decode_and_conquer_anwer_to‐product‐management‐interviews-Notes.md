@@ -39,3 +39,12 @@ How does it work?
 or simple version 3W’s and H
 
 
+
+Product solution
+**Tip #1: Think big**
+Your typical candidate usually list solutions that fall into one of two
+categories:
+**Me too ideas**. For example, “As the Google+ product manager, I would create a new feature that’s similar to Facebook’s groups feature.”
+
+**Integration ideas**. For instance, “As the Google product manager, I would integrate YouTube with Android.” 
+
