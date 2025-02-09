@@ -24,3 +24,18 @@ C ut, Through Prioritization
 L ist Solutions
 E valuate Trade-offs
 S ummarize Your Recommendation
+
+
+Ask clarifying questions. 
+Here’s a list:
+What is it?
+Who is it for?
+Why do they need it?
+When is it available?
+Where is it available?
+How does it work?
+
+5W’s and H
+or simple version 3W’s and H
+
+
