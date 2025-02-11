@@ -142,3 +142,138 @@ If conversations with reactions show higher message counts, longer durations, an
 
 ![image](https://github.com/user-attachments/assets/2bd13c90-6fa6-4fe6-8ad2-fcf631f79d99)
 
+Oculus:
+table1：用户在Oculus上每个app的使用时间(虚拟现实)
+| user_id | date | app_id | session_id | duration. .и
+table2: 是app的信息(虚拟现实分类)
+| app_id | app_name | app_category|
+app_category 有social，game，home。。。
+Q1: What's the most used app in the last 30 days? . 1point 3 acres
+Q2: What's the times spent percentage for each app category in the past 30 days? . 1point 3 acres
+Q3: Here is a hypothesis, people who use "social" compared to people who use "game" category are more engaged on a regular basis. How to approve it? 比如，我们想知道’game’ category 的user是不是比’home’的要active，你怎么测量？我就自己定义的Number of active days by category这样的。
+
+
+
+You can clarify with stakeholders whether they define "most used" as:
+
+Most users (app popularity)
+Most duration (app engagement)
+Most sessions (frequency of use)
+
+
+
+
+
+with table1 as (SELECT 1 AS user_id, '2024-02-10'::DATE AS tdate, 101 AS app_id, 1001 AS session_id, 120 AS duration
+UNION ALL
+SELECT 2, '2024-02-10', 102, 1002, 300
+UNION ALL
+SELECT 1, '2024-02-11', 103, 1003, 180
+UNION ALL
+SELECT 3, '2024-02-11', 101, 1004, 90
+UNION ALL
+SELECT 2, '2024-02-12', 102, 1005, 150
+UNION ALL
+SELECT 1, '2024-02-12', 103, 1006, 240
+UNION ALL
+SELECT 4, '2024-02-12', 104, 1007, 60),
+table2 as 
+(SELECT 101 AS app_id, 'Oculus Social' AS app_name, 'social' AS app_category
+UNION ALL
+SELECT 102, 'VR Racing' AS app_name, 'game' AS app_category
+UNION ALL
+SELECT 103, 'Oculus Home' AS app_name, 'home' AS app_category
+UNION ALL
+SELECT 104, 'VR Shooter' AS app_name, 'game' AS app_category)
+,base as (
+select distinct t2.app_category as app_category, sum(t1.duration) over (partition by t2.app_category) as app_duration
+,sum(t1.duration) over () as total_duration
+
+from table1 t1
+inner join table2 t2 on t1.app_id = t2.app_id
+where datediff('day',tdate,'2024-03-01'::date)<=30
+)
+
+select app_category, round(app_duration *100.0/ total_duration,2) as prec_duration
+from base 
+order by prec_duration desc
+ 
+
+
+
+with table1 as (SELECT 1 AS user_id, '2024-02-10'::DATE AS tdate, 101 AS app_id, 1001 AS session_id, 120 AS duration
+UNION ALL
+SELECT 2, '2024-02-10', 102, 1002, 300
+UNION ALL
+SELECT 1, '2024-02-11', 103, 1003, 180
+UNION ALL
+SELECT 3, '2024-02-11', 101, 1004, 90
+UNION ALL
+SELECT 2, '2024-02-12', 102, 1005, 150
+UNION ALL
+SELECT 1, '2024-02-12', 103, 1006, 240
+UNION ALL
+SELECT 4, '2024-02-12', 104, 1007, 60),
+table2 as 
+(SELECT 101 AS app_id, 'Oculus Social' AS app_name, 'social' AS app_category
+UNION ALL
+SELECT 102, 'VR Racing' AS app_name, 'game' AS app_category
+UNION ALL
+SELECT 103, 'Oculus Home' AS app_name, 'home' AS app_category
+UNION ALL
+SELECT 104, 'VR Shooter' AS app_name, 'game' AS app_category)
+,base as (
+select distinct t2.app_category as app_category, sum(t1.duration) over (partition by t2.app_category) as app_duration
+,sum(t1.duration) over () as total_duration
+
+from table1 t1
+inner join table2 t2 on t1.app_id = t2.app_id
+where datediff('day',tdate,'2024-03-01'::date)<=30
+)
+
+
+Q3: Here is a hypothesis, people who use "social" compared to people who use "game" category are more engaged on a regular basis. How to approve it? 
+
+engage: use longer duration, use more frequently, have more users
+avg durantion per user, avg session per user
+
+-- for past x month, clarify the time window
+with table1 as (SELECT 1 AS user_id, '2024-02-10'::DATE AS tdate, 101 AS app_id, 1001 AS session_id, 120 AS duration
+UNION ALL
+SELECT 2, '2024-02-10', 102, 1002, 300
+UNION ALL
+SELECT 1, '2024-02-11', 103, 1003, 180
+UNION ALL
+SELECT 3, '2024-02-11', 101, 1004, 90
+UNION ALL
+SELECT 2, '2024-02-12', 102, 1005, 150
+UNION ALL
+SELECT 1, '2024-02-12', 103, 1006, 240
+UNION ALL
+SELECT 4, '2024-02-12', 104, 1007, 60),
+table2 as 
+(SELECT 101 AS app_id, 'Oculus Social' AS app_name, 'social' AS app_category
+UNION ALL
+SELECT 102, 'VR Racing' AS app_name, 'game' AS app_category
+UNION ALL
+SELECT 103, 'Oculus Home' AS app_name, 'home' AS app_category
+UNION ALL
+SELECT 104, 'VR Shooter' AS app_name, 'game' AS app_category),
+base as (
+select  t2.app_category as app_category, sum(t1.duration) as duration
+,count(distinct t1.user_id) as user_cnt
+,count(distinct t1.session_id) as session_cnt
+from table1 t1
+inner join table2 t2 on t1.app_id = t2.app_id
+where datediff('day',tdate,'2024-03-01'::date)<=30
+group by 1
+--order by sum(t1.duration) desc
+)
+select app_category
+,  user_cnt
+, case when user_cnt >0 then duration/user_cnt else 0 end as avg_duration_per_user
+, case when user_cnt >0 then session_cnt/user_cnt else 0 end as avg_session_cnt_per_user
+from base
+
+
+
