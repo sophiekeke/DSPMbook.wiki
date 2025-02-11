@@ -138,3 +138,7 @@ Conversation duration → Longer durations suggest sustained activity.
 Response time between messages → Faster responses indicate more engagement.
 If conversations with reactions show higher message counts, longer durations, and shorter response times, then they are indeed more active than those without reactions.
 
+
+
+![image](https://github.com/user-attachments/assets/2bd13c90-6fa6-4fe6-8ad2-fcf631f79d99)
+
